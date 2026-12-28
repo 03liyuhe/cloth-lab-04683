@@ -1,0 +1,23 @@
+{
+  "id": "bridge",
+  "name": "绳索桥",
+  "en": "ROPE BRIDGE",
+  "subtitle": "两端固定的长条",
+  "cols": 76,
+  "rows": 6,
+  "spacing": 10.4,
+  "originX": 116,
+  "originY": 250,
+  "arch": 0,
+  "pin": {
+    "type": "bothEnds"
+  },
+  "gravity": 640,
+  "wind": 0,
+  "windFreq": 0,
+  "friction": 0.995,
+  "iterations": 6,
+  "tearRatio": 2.6,
+  "tearing": false,
+  "description": "长条两端整列固定，在重力下形成悬链线；拖动中点感受约束传递与波动。"
+}

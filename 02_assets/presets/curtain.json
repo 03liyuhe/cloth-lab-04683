@@ -1,0 +1,24 @@
+{
+  "id": "curtain",
+  "name": "窗帘",
+  "en": "CURTAIN",
+  "subtitle": "顶部悬挂的垂帘",
+  "cols": 46,
+  "rows": 34,
+  "spacing": 14,
+  "originX": 200,
+  "originY": 120,
+  "arch": 0,
+  "pin": {
+    "type": "topEvery",
+    "every": 6
+  },
+  "gravity": 420,
+  "wind": 40,
+  "windFreq": 0.3,
+  "friction": 0.992,
+  "iterations": 4,
+  "tearRatio": 2.2,
+  "tearing": false,
+  "description": "顶边每隔 6 个质点钉一颗挂点，形成连续的垂褶；轻风拂过时观察褶皱传递。"
+}

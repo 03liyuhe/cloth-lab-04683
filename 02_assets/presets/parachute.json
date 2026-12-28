@@ -1,0 +1,23 @@
+{
+  "id": "parachute",
+  "name": "降落伞",
+  "en": "PARACHUTE",
+  "subtitle": "拱形伞盖",
+  "cols": 48,
+  "rows": 30,
+  "spacing": 12.5,
+  "originX": 222,
+  "originY": 168,
+  "arch": 72,
+  "pin": {
+    "type": "topRow"
+  },
+  "gravity": 360,
+  "wind": 60,
+  "windFreq": 0.4,
+  "friction": 0.994,
+  "iterations": 4,
+  "tearRatio": 1.7,
+  "tearing": false,
+  "description": "顶行 48 个质点全部钉在拱形伞沿上，形成圆顶伞盖；捕捉气流中的呼吸式起伏。"
+}

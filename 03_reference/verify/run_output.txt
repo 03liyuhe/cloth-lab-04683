@@ -1,0 +1,18 @@
+PASS [T01] 页面可加载且 window.__cloth 控制接口可用 — version=1.0.0 canvas=true
+PASS [T02] 四个预设的质点/约束数量正确（2560/5016, 1564/3048, 456/830, 1440/2802） — {"flag":{"p":2560,"k":5016,"ok":true},"curtain":{"p":1564,"k":3048,"ok":true},"bridge":{"p":456,"k":830,"ok":true},"parachute":{"p":1440,"k":2802,"ok":true}}
+PASS [T03] 点击预设「窗帘」后标题/选中态/引擎一致 — {"name":"窗帘","sel":"true","preset":"curtain"}
+PASS [T04] 静止布料（重力 0、风 0）60 步最大位移 < 0.5px — maxDisp=0.0000px
+PASS [T05] 重力 1000 px/s² 自由落体 1s 位移误差 < 2%（理论 500px） — dy=508.33px err=1.67%
+PASS [T06] 钉点拖拽 (+50,+35) 600 步后收敛：后续 10 步平均位移 < 1.0px，钉点被固定 — mean=0.779px max=4.24px dragOk=true pinned=41
+PASS [T07] 撕裂开启 + 阈值 1.02 + 强载荷下产生断裂且 alive < constraints — {"broken":40,"alive":4976,"total":5016}
+PASS [T08] 风场随模拟时间变化（两次采样 windNow 差 > 0.5） — w1=348.8 w2=341.9 diff=6.8
+PASS [T09] 暂停按钮切换为「继续」、状态显示「已暂停」，单步使 steps +1 — label=继续 status=已暂停 steps=1
+PASS [T10] 快捷键：4 切到降落伞，r 重置，空格切换运行（当前恢复运行） — {"p4":"parachute","running":true,"steps":0,"time":0}
+PASS [T11] 滑杆「重力」设为 800 后参数与读数同步 — {"gravity":800,"label":"800"}
+PASS [T12] 应力热力图开关可关闭并恢复 — off=false on=true
+PASS [T13] 390px 视口无横向滚动条且画布可见 — {"sw":390,"iw":390,"canvasW":368}
+PASS [T14] 所有按钮/滑杆具备可访问名称（aria-label 或文本） — {"btnCount":7,"rangeCount":6,"unnamedBtn":0,"unnamedRange":0}
+PASS [T15] 600 步物理无渲染性能 ≥ 55 步/秒（相当于 60fps 下 3 倍余量） — steps=600 fps=3350.1 ms=179.1
+PASS [T16] 运行期间无 JS 错误/console.error — 0 errors
+
+RESULT 16 PASS / 0 FAIL (total 16)

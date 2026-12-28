@@ -1,0 +1,26 @@
+[
+  {
+    "id": "flag",
+    "name": "旗帜",
+    "cols": 64,
+    "rows": 40
+  },
+  {
+    "id": "curtain",
+    "name": "窗帘",
+    "cols": 46,
+    "rows": 34
+  },
+  {
+    "id": "bridge",
+    "name": "绳索桥",
+    "cols": 76,
+    "rows": 6
+  },
+  {
+    "id": "parachute",
+    "name": "降落伞",
+    "cols": 48,
+    "rows": 30
+  }
+]

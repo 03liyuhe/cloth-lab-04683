@@ -1,0 +1,12 @@
+{
+  "name": "cloth-lab-verify",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "node verify.mjs",
+    "screens": "node capture.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

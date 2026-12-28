@@ -1,0 +1,23 @@
+{
+  "id": "flag",
+  "name": "旗帜",
+  "en": "FLAG",
+  "subtitle": "风场中的横幅",
+  "cols": 64,
+  "rows": 40,
+  "spacing": 11.2,
+  "originX": 168,
+  "originY": 150,
+  "arch": 0,
+  "pin": {
+    "type": "leftColumn"
+  },
+  "gravity": 240,
+  "wind": 330,
+  "windFreq": 0.55,
+  "friction": 0.996,
+  "iterations": 4,
+  "tearRatio": 1.8,
+  "tearing": false,
+  "description": "左侧整列钉在旗杆上，风场随时间起伏。观察布面波动、角部应力集中与撕裂。"
+}

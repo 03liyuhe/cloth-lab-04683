@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="织物工坊 — Verlet 布料物理仿真实验台（Visual Coding 物理与工程仿真 · 布料模拟 · 专家）">
+  <title>织物工坊 · Verlet 布料仿真实验台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 40 40" role="img" aria-label="织物工坊标志">
+          <rect x="1" y="1" width="38" height="38" rx="10" fill="#0d1a23" stroke="#2a4a55"/>
+          <path d="M8 12h24M8 20h24M8 28h24" stroke="#5eead4" stroke-width="1.6" opacity=".85"/>
+          <path d="M12 8v24M20 8v24M28 8v24" stroke="#38bdf8" stroke-width="1.6" opacity=".65"/>
+          <path d="M9 31c4-7 8-7 11 0s7 7 11 0" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1>织物工坊 <span>WEAVE LAB</span></h1>
+          <p>Verlet 布料物理仿真实验台</p>
+        </div>
+      </div>
+
+      <nav class="presets" role="tablist" aria-label="场景预设">
+        <button class="preset is-active" role="tab" data-preset="flag" aria-selected="true" tabindex="0">旗帜<span class="en">FLAG</span></button>
+        <button class="preset" role="tab" data-preset="curtain" aria-selected="false" tabindex="-1">窗帘<span class="en">CURTAIN</span></button>
+        <button class="preset" role="tab" data-preset="bridge" aria-selected="false" tabindex="-1">绳索桥<span class="en">BRIDGE</span></button>
+        <button class="preset" role="tab" data-preset="parachute" aria-selected="false" tabindex="-1">降落伞<span class="en">PARACHUTE</span></button>
+      </nav>
+
+      <div class="head-status" aria-live="off">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="statusText">运行中</span>
+        <span class="fps-chip"><b id="fpsTop">60</b> FPS</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel left" aria-label="参数控制">
+        <h2 class="sec-title">物理参数 <small>PARAMETERS</small></h2>
+        <hr class="sec-rule">
+
+        <div class="ctrl">
+          <div class="ctrl-head"><label for="ctrl-gravity">重力</label><output id="val-gravity" for="ctrl-gravity">240</output></div>
+          <input id="ctrl-gravity" type="range" aria-label="重力 px/s²" min="0" max="1500" step="10" value="240">
+          <div class="ctrl-scale"><span>0</span><span>750</span><span>1500 px/s²</span></div>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head"><label for="ctrl-wind">风力</label><output id="val-wind" for="ctrl-wind">330</output></div>
+          <input id="ctrl-wind" type="range" aria-label="风力 px/s²" min="-600" max="600" step="10" value="330">
+          <div class="ctrl-scale"><span>-600</span><span>0</span><span>+600 px/s²</span></div>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head"><label for="ctrl-friction">阻尼</label><output id="val-friction" for="ctrl-friction">0.996</output></div>
+          <input id="ctrl-friction" type="range" aria-label="阻尼系数" min="0.90" max="1.00" step="0.001" value="0.996">
+          <div class="ctrl-scale"><span>0.900</span><span>1.000</span></div>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head"><label for="ctrl-iterations">约束迭代</label><output id="val-iterations" for="ctrl-iterations">4</output></div>
+          <input id="ctrl-iterations" type="range" aria-label="约束迭代次数" min="1" max="10" step="1" value="4">
+          <div class="ctrl-scale"><span>1</span><span>5</span><span>10 次</span></div>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head"><label for="ctrl-tear">撕裂阈值</label><output id="val-tear" for="ctrl-tear">1.80</output></div>
+          <input id="ctrl-tear" type="range" aria-label="撕裂阈值（伸长倍数）" min="1.02" max="2.50" step="0.01" value="1.80">
+          <div class="ctrl-scale"><span>1.02×</span><span>2.50×</span></div>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-head"><label for="ctrl-timescale">时间倍率</label><output id="val-timescale" for="ctrl-timescale">1.00×</output></div>
+          <input id="ctrl-timescale" type="range" aria-label="时间倍率" min="0.25" max="2.00" step="0.05" value="1.00">
+          <div class="ctrl-scale"><span>0.25×</span><span>1.00×</span><span>2.00×</span></div>
+        </div>
+
+        <hr class="sec-rule">
+        <h2 class="sec-title">显示 <small>VIEW</small></h2>
+
+        <label class="toggle-row"><span>应力热力图</span><input id="tgl-heatmap" type="checkbox" aria-label="显示应力热力图" checked></label>
+        <label class="toggle-row"><span>约束线</span><input id="tgl-constraints" type="checkbox" aria-label="显示约束线" checked></label>
+        <label class="toggle-row"><span>质点</span><input id="tgl-particles" type="checkbox" aria-label="显示质点" checked></label>
+        <label class="toggle-row"><span>风场箭头</span><input id="tgl-wind" type="checkbox" aria-label="显示风场箭头" checked></label>
+
+        <hr class="sec-rule">
+        <div class="btn-row">
+          <button class="btn primary" id="btn-pause" type="button" aria-pressed="false" aria-label="暂停或继续仿真"><span id="btn-pause-label">暂停</span></button>
+          <button class="btn" id="btn-step" type="button" aria-label="单步推进">单步</button>
+          <button class="btn" id="btn-reset" type="button" aria-label="重置场景">重置</button>
+        </div>
+      </aside>
+
+      <section class="stage" aria-label="仿真舞台">
+        <canvas id="stage" aria-label="布料仿真画布" role="img"></canvas>
+        <div class="stage-top">
+          <span id="sceneName">旗帜</span>
+          <span id="sceneSub">风场中的横幅</span>
+        </div>
+        <div class="stage-chips" aria-hidden="true">
+          <span class="chip">质点<b id="chipParticles">0</b></span>
+          <span class="chip">约束<b id="chipConstraints">0</b></span>
+          <span class="chip">断裂<b id="chipBroken">0</b></span>
+        </div>
+        <div class="stage-bottom">
+          <span class="stage-hint" id="dragHint">拖拽质点：钉住并拉动 · Shift+点击：解除钉点 · 空格：暂停/继续</span>
+          <span class="stage-status" id="stageStatus">SIMULATING</span>
+        </div>
+      </section>
+
+      <aside class="panel right" aria-label="实时读数与说明">
+        <h2 class="sec-title">实时读数 <small>TELEMETRY</small></h2>
+        <hr class="sec-rule">
+        <div class="stats">
+          <div class="stat"><span>FPS</span><b id="statFps">60</b></div>
+          <div class="stat"><span>步数</span><b id="statSteps">0</b></div>
+          <div class="stat"><span>质点</span><b id="statParticles">0</b></div>
+          <div class="stat"><span>约束</span><b id="statConstraints">0</b></div>
+          <div class="stat"><span>存活约束</span><b id="statAlive">0</b></div>
+          <div class="stat"><span>断裂</span><b id="statBroken">0</b></div>
+          <div class="stat"><span>最大应变</span><b id="statStrain">0.00%</b></div>
+          <div class="stat"><span>步耗时</span><b id="statStepMs">0.00 ms</b></div>
+        </div>
+
+        <div class="stress-wrap">
+          <div class="stress-row">
+            <span>应力</span>
+            <div class="stress-meter" id="stressBar" aria-hidden="true"><i id="stressFill"></i></div>
+            <span id="stressValue">0%</span>
+          </div>
+          <div class="legend"><span>0</span><span class="legend-bar"></span><span>12%+</span></div>
+        </div>
+
+        <hr class="sec-rule">
+        <h2 class="sec-title">场景说明 <small>SCENE</small></h2>
+        <p class="scene-desc" id="sceneDesc">左侧整列钉在旗杆上，风场随时间起伏。观察布面波动、角部应力集中与撕裂。</p>
+
+        <hr class="sec-rule">
+        <h2 class="sec-title">操作方式 <small>CONTROLS</small></h2>
+        <ul class="help-list">
+          <li><kbd>拖拽</kbd><span>在任意质点上按住拖动：钉住该点并拉动布料</span></li>
+          <li><kbd>Shift</kbd><span>点击质点可解除钉点；右键同样解除</span></li>
+          <li><kbd>空格</kbd><span>暂停 / 继续；<kbd>S</kbd> 单步；<kbd>R</kbd> 重置</span></li>
+          <li><kbd>1–4</kbd><span>快速切换 旗帜 / 窗帘 / 绳索桥 / 降落伞</span></li>
+        </ul>
+
+        <div class="footnote">
+          VERLET · DT = 1/60 s<br>
+          WINDOW.____CLOTH 确定性接口
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="js/presets.js"></script>
+  <script src="js/cloth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+
