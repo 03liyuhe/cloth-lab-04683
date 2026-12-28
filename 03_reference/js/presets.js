@@ -1,5 +1,5 @@
 /* 织物工坊 — 场景预设 (CLOTH_PRESETS)
- * 与 02_assets/presets/*.json 一一对应（由 tools/gen_data.py 生成并校验）。
+ * 与 02_assets/presets/*.json 一一对应（由 tools/gen_presets.mjs 生成并校验）。
  * 纯数据 + 少量纯函数，所有数值确定性可复现。
  */
 (function (global) {
